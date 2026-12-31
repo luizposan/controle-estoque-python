@@ -53,6 +53,17 @@ class TestEstoque(unittest.TestCase):
             carregado = Estoque.carregar(arquivo)
         self.assertEqual(carregado.buscar("PAO01").quantidade, 100)
 
+    def test_exportar_csv(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            arquivo = Path(pasta) / "estoque.csv"
+            self.estoque.exportar_csv(arquivo)
+            linhas = arquivo.read_text(encoding="utf-8-sig").strip().splitlines()
+        self.assertEqual(
+            linhas[0],
+            "codigo;nome;preco;quantidade;estoque_minimo;valor_em_estoque",
+        )
+        self.assertEqual(linhas[1], "PAO01;Pão francês;0,90;100;20;90,00")
+
     def test_remover(self):
         self.estoque.remover("PAO01")
         self.assertEqual(self.estoque.listar(), [])

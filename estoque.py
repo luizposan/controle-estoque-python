@@ -8,6 +8,7 @@ em uma API ou em uma tela web.
 
 from __future__ import annotations
 
+import csv
 import json
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -104,6 +105,28 @@ class Estoque:
         Path(caminho).write_text(
             json.dumps(dados, ensure_ascii=False, indent=2), encoding="utf-8"
         )
+
+    def exportar_csv(self, caminho: str | Path) -> None:
+        """Exporta um relatório do estoque em CSV.
+
+        Usa ponto e vírgula como separador e vírgula decimal, o formato
+        que o Excel em português abre direto em colunas.
+        """
+        with Path(caminho).open("w", newline="", encoding="utf-8-sig") as arquivo:
+            escritor = csv.writer(arquivo, delimiter=";")
+            escritor.writerow(
+                ["codigo", "nome", "preco", "quantidade",
+                 "estoque_minimo", "valor_em_estoque"]
+            )
+            for produto in self.listar():
+                escritor.writerow([
+                    produto.codigo,
+                    produto.nome,
+                    f"{produto.preco:.2f}".replace(".", ","),
+                    produto.quantidade,
+                    produto.estoque_minimo,
+                    f"{produto.valor_em_estoque:.2f}".replace(".", ","),
+                ])
 
     @classmethod
     def carregar(cls, caminho: str | Path) -> "Estoque":

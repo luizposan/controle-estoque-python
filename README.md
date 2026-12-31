@@ -11,10 +11,11 @@ Projeto de portfólio de **Luiz Porfiro dos Santos**, estudante de Análise e De
 - Listar produtos com preço, quantidade e valor total em estoque
 - Alertar os produtos que chegaram no estoque mínimo, para saber o que repor
 - Salvar e carregar os dados automaticamente em `estoque.json`
+- Exportar relatório em CSV (`exportar_csv`), com separador `;` e vírgula decimal para abrir direto no Excel em português
 
 ## Tecnologias
 
-- Python 3.10+ (somente biblioteca padrão: `dataclasses`, `json`, `pathlib`)
+- Python 3.10+ (somente biblioteca padrão: `dataclasses`, `json`, `csv`, `pathlib`)
 - Testes automatizados com `unittest`
 
 ## Como rodar
@@ -35,7 +36,7 @@ python main.py          # menu interativo (os dados ficam em estoque.json)
 python -m unittest -v
 ```
 
-São 8 testes cobrindo cadastro, código duplicado, entrada/saída, saída maior que o estoque, alerta de estoque baixo, valor total, salvar/carregar JSON e remoção.
+São 9 testes cobrindo cadastro, código duplicado, entrada/saída, saída maior que o estoque, alerta de estoque baixo, valor total, salvar/carregar JSON, exportação em CSV e remoção.
 
 ## Estrutura
 
@@ -55,5 +56,5 @@ São 8 testes cobrindo cadastro, código duplicado, entrada/saída, saída maior
 ## Próximos passos
 
 - [ ] Histórico de movimentações com data
-- [ ] Exportar relatório em CSV
+- [x] Exportar relatório em CSV
 - [ ] Versão web com Flask reaproveitando o `estoque.py`
